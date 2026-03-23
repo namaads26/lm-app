@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, viewport-fit=cover"
+    />
+    <title>L&M - Stock y Clientes</title>
+    <meta
+      name="description"
+      content="App mobile para stock, clientes y ventas de L&M"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">L&M</p>
+          <h1>Stock y Clientes</h1>
+        </div>
+        <button id="exportBtn" class="btn btn-secondary btn-small">
+          Exportar JSON
+        </button>
+      </header>
+
+      <main class="content">
+        <section id="dashboardSection" class="view active">
+          <div class="section-head">
+            <h2>Resumen</h2>
+            <p>Control rápido del negocio desde el celu.</p>
+          </div>
+
+          <div class="stats-grid">
+            <article class="stat-card">
+              <span>Artículos</span>
+              <strong id="statProducts">0</strong>
+            </article>
+
+            <article class="stat-card">
+              <span>Clientes</span>
+              <strong id="statCustomers">0</strong>
+            </article>
+
+            <article class="stat-card">
+              <span>Stock total</span>
+              <strong id="statStock">0</strong>
+            </article>
+
+            <article class="stat-card">
+              <span>Ventas</span>
+              <strong id="statSales">$0</strong>
+            </article>
+          </div>
+
+          <div class="card">
+            <h3>Últimas ventas</h3>
+            <div id="recentSales" class="stack"></div>
+          </div>
+        </section>
+
+        <section id="productsSection" class="view">
+          <div class="section-head">
+            <h2>Stock</h2>
+            <p>Agregá y gestioná tus artículos.</p>
+          </div>
+
+          <form id="productForm" class="card form-card">
+            <h3>Nuevo artículo</h3>
+
+            <label>
+              <span>Nombre</span>
+              <input type="text" id="productName" placeholder="Ej: Cartucho HP" required />
+            </label>
+
+            <label>
+              <span>Código</span>
+              <input type="text" id="productCode" placeholder="Ej: HP-664" />
+            </label>
+
+            <div class="grid-2">
+              <label>
+                <span>Stock</span>
+                <input type="number" id="productStock" min="0" placeholder="0" required />
+              </label>
+
+              <label>
+                <span>Precio</span>
+                <input type="number" id="productPrice" min="0" placeholder="0" required />
+              </label>
+            </div>
+
+            <button type="submit" class="btn">Guardar artículo</button>
+          </form>
+
+          <div class="card">
+            <input
+              type="text"
+              id="productSearch"
+              placeholder="Buscar artículo por nombre o código..."
+            />
+          </div>
+
+          <div id="productsList" class="stack"></div>
+        </section>
+
+        <section id="customersSection" class="view">
+          <div class="section-head">
+            <h2>Clientes</h2>
+            <p>Guardá clientes y su historial.</p>
+          </div>
+
+          <form id="customerForm" class="card form-card">
+            <h3>Nuevo cliente</h3>
+
+            <label>
+              <span>Nombre</span>
+              <input type="text" id="customerName" placeholder="Ej: Juan Pérez" required />
+            </label>
+
+            <label>
+              <span>Teléfono</span>
+              <input type="text" id="customerPhone" placeholder="Ej: 351..." />
+            </label>
+
+            <button type="submit" class="btn">Guardar cliente</button>
+          </form>
+
+          <div class="card">
+            <input
+              type="text"
+              id="customerSearch"
+              placeholder="Buscar cliente por nombre o teléfono..."
+            />
+          </div>
+
+          <div id="customersList" class="stack"></div>
+        </section>
+
+        <section id="salesSection" class="view">
+          <div class="section-head">
+            <h2>Ventas</h2>
+            <p>Asigná compras a clientes y descontá stock automáticamente.</p>
+          </div>
+
+          <form id="saleForm" class="card form-card">
+            <h3>Registrar venta</h3>
+
+            <label>
+              <span>Cliente</span>
+              <select id="saleCustomer" required>
+                <option value="">Seleccionar cliente</option>
+              </select>
+            </label>
+
+            <label>
+              <span>Artículo</span>
+              <select id="saleProduct" required>
+                <option value="">Seleccionar artículo</option>
+              </select>
+            </label>
+
+            <div class="grid-2">
+              <label>
+                <span>Cantidad</span>
+                <input type="number" id="saleQuantity" min="1" value="1" required />
+              </label>
+
+              <label>
+                <span>Método de pago</span>
+                <select id="salePayment" required>
+                  <option value="Efectivo">Efectivo</option>
+                  <option value="Transferencia">Transferencia</option>
+                  <option value="Tarjeta">Tarjeta</option>
+                  <option value="Cuenta corriente">Cuenta corriente</option>
+                </select>
+              </label>
+            </div>
+
+            <button type="submit" class="btn">Registrar venta</button>
+          </form>
+
+          <div id="salesList" class="stack"></div>
+        </section>
+      </main>
+
+      <nav class="bottom-nav">
+        <button class="nav-btn active" data-view="dashboardSection">Inicio</button>
+        <button class="nav-btn" data-view="productsSection">Stock</button>
+        <button class="nav-btn" data-view="customersSection">Clientes</button>
+        <button class="nav-btn" data-view="salesSection">Ventas</button>
+      </nav>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
